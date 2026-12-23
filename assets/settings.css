@@ -1,0 +1,535 @@
+/* Colours and type roles come from Prism via build-settings.mjs. */
+.chkout-settings {
+  box-sizing: border-box;
+  max-width: 1080px;
+  margin: 24px 20px 24px 0;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+}
+
+.chkout-settings *,
+.chkout-settings *::before,
+.chkout-settings *::after {
+  box-sizing: border-box;
+}
+
+.chkout-settings .chkout-connection-panel {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.chkout-settings .chkout-brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chkout-settings .chkout-brand-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.chkout-settings .chkout-settings-version {
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+}
+
+.chkout-settings .chkout-brand-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.chkout-settings .chkout-appearance {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chkout-settings .chkout-wordmark {
+  font: var(--type-heading-3);
+  letter-spacing: -0.04em;
+}
+
+.chkout-settings .chkout-wordmark > span {
+  color: var(--success-text);
+}
+
+.chkout-settings .chkout-platform {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+}
+
+.chkout-settings h1 {
+  padding: 0;
+  margin: 0;
+  color: var(--heading-foreground);
+  font: var(--type-heading-4);
+}
+
+.chkout-settings .chkout-tutorial {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--muted);
+}
+
+.chkout-settings .chkout-guide-link,
+.chkout-settings .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--foreground-subtle);
+  font: var(--type-label);
+  text-decoration: none;
+  white-space: normal;
+  text-align: center;
+  cursor: pointer;
+}
+
+.chkout-settings .chkout-guide-link {
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+.chkout-settings .button-primary {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.chkout-settings .button:hover,
+.chkout-settings .chkout-guide-link:hover {
+  border-color: var(--foreground-faint);
+  color: var(--foreground);
+}
+
+.chkout-settings .button-primary:hover {
+  color: var(--secondary-foreground);
+  opacity: 0.9;
+}
+
+.chkout-settings :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.chkout-settings .dashicons {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.chkout-settings .chkout-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  scroll-margin-top: 48px;
+  container-type: inline-size;
+}
+
+.chkout-settings .chkout-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 0 12px;
+  margin: 0;
+  padding-bottom: 20px;
+}
+
+.chkout-settings .chkout-steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.chkout-settings .chkout-steps > li:not(:last-child)::before {
+  position: absolute;
+  inset-inline-start: 15.5px;
+  top: 32px;
+  bottom: 0;
+  width: 1px;
+  background: var(--muted);
+  content: "";
+}
+
+.chkout-settings .chkout-steps > li[data-status="complete"]::before {
+  background: var(--success);
+}
+
+.chkout-settings .chkout-step-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground-faint);
+  font: var(--type-label);
+}
+
+.chkout-settings [data-status="complete"] .chkout-step-marker {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--primary-foreground);
+}
+
+.chkout-settings [data-status="current"] .chkout-step-marker {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.chkout-settings .chkout-step-content h2 {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  margin: 0;
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+}
+
+.chkout-settings [data-status="current"] h2 {
+  color: var(--heading-foreground);
+  font-weight: 600;
+}
+
+.chkout-settings .chkout-step-content p {
+  margin: 0;
+  color: var(--foreground-subtle);
+  font: var(--type-body-xs);
+}
+
+.chkout-settings [data-status="upcoming"] :is(h2, p) {
+  color: var(--foreground-faint);
+}
+
+.chkout-settings .chkout-step-actions {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+@container (min-width: 620px) {
+  .chkout-settings .chkout-steps > li {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+
+  .chkout-settings .chkout-step-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-content: flex-end;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+.chkout-settings .chkout-advanced {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.chkout-settings summary {
+  width: fit-content;
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+  cursor: pointer;
+}
+
+.chkout-settings .chkout-developer-settings {
+  margin-top: 12px;
+}
+
+.chkout-settings .chkout-developer-settings form {
+  margin-top: 12px;
+}
+
+.chkout-settings label,
+.chkout-settings .form-table th {
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+}
+
+.chkout-settings :is(input[type="text"], select) {
+  max-width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 12px;
+  background-color: var(--card);
+  color: var(--foreground);
+  font: var(--type-body);
+}
+
+.chkout-settings select {
+  padding-inline-end: 28px;
+  background-image: none;
+  appearance: auto;
+}
+
+.chkout-settings input:disabled {
+  background: var(--muted);
+  color: var(--foreground-faint);
+}
+
+.chkout-settings .description {
+  margin-top: 8px;
+  color: var(--foreground-subtle);
+  font: var(--type-body-xs);
+}
+
+.chkout-settings .chkout-advanced h2 {
+  display: none;
+}
+
+.chkout-settings .form-table,
+.chkout-settings .form-table td {
+  margin: 0;
+}
+
+.chkout-settings .form-table th {
+  width: 120px;
+}
+
+.chkout-settings .submit {
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.chkout-settings .notice {
+  border-radius: 8px;
+  background: var(--muted);
+  color: var(--foreground) !important;
+}
+
+/* Theme notices can pin their own colours, including inline styles. */
+.chkout-settings .notice :is(p, strong, em) {
+  color: var(--foreground) !important;
+}
+
+.chkout-settings .notice a:not(.button) {
+  color: var(--foreground) !important;
+  text-decoration: underline;
+}
+
+.chkout-settings .notice a:not(.button):hover {
+  color: var(--foreground-subtle) !important;
+}
+
+.chkout-settings .notice-dismiss::before {
+  color: var(--foreground-subtle) !important;
+}
+
+.chkout-settings .notice-dismiss:hover::before {
+  color: var(--foreground) !important;
+}
+
+.chkout-settings .chkout-advanced-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chkout-settings .chkout-connection-request {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.chkout-settings .chkout-connection-request p {
+  color: var(--foreground);
+  font: var(--type-body);
+  overflow-wrap: anywhere;
+}
+
+.chkout-settings .chkout-connection-request code {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+@media (max-width: 600px) {
+  .chkout-settings {
+    margin: 12px 10px 12px 0;
+  }
+
+  .chkout-settings .chkout-connection-panel {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .chkout-settings .chkout-brand-row {
+    margin-bottom: 20px;
+  }
+
+  .chkout-settings .chkout-tutorial {
+    margin: 16px 0;
+  }
+
+  .chkout-settings .form-table :is(th, td) {
+    display: block;
+    width: 100%;
+    padding: 12px 0 0;
+  }
+}
+
+.chkout-settings .chkout-setting {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.chkout-settings .chkout-switch-form {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.chkout-settings .chkout-setting-text h2 {
+  margin: 0 0 4px;
+  color: var(--heading-foreground);
+  font: var(--type-heading-4);
+}
+
+.chkout-settings .chkout-setting-text p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted-foreground);
+  font: var(--type-body);
+}
+
+.chkout-settings .chkout-setting-control .button[hidden] {
+  display: none;
+}
+
+.chkout-settings .chkout-setting-control {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+/* A track and thumb drawn on the checkbox itself, so it stays one native control. */
+.chkout-settings input.chkout-switch {
+  position: relative;
+  width: 40px;
+  min-width: 40px;
+  height: 24px;
+  margin: 0;
+  border: none;
+  border-radius: 999px;
+  /* At least 3:1 against the card in both palettes, so the off state reads. */
+  background: var(--foreground-faint);
+  box-shadow: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.chkout-settings input.chkout-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border-radius: 50%;
+  /* White in both palettes: the dark card colour vanishes on the green track. */
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 150ms ease;
+}
+
+.chkout-settings input.chkout-switch:checked {
+  background: var(--success);
+  box-shadow: none;
+}
+
+/* Outranks WordPress's checkbox tick, which also draws on :checked::before. */
+.chkout-settings input.chkout-switch:checked::before {
+  content: "";
+  float: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  transform: translateX(16px);
+}
+
+.chkout-settings input.chkout-switch:checked:dir(rtl)::before {
+  transform: translateX(-16px);
+}
+
+.chkout-settings .chkout-setting-text label {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Forced colours drop background colours, so draw the switch in system colours. */
+@media (forced-colors: active) {
+  .chkout-settings input.chkout-switch {
+    border: 1px solid CanvasText;
+  }
+
+  /* The 1px border sits inside the track, so the thumb moves in by 1px. */
+  .chkout-settings input.chkout-switch::before {
+    top: 2px;
+    inset-inline-start: 2px;
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .chkout-settings input.chkout-switch:checked {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .chkout-settings input.chkout-switch:checked::before {
+    background: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chkout-settings input.chkout-switch,
+  .chkout-settings input.chkout-switch::before {
+    transition: none;
+  }
+}

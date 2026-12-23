@@ -1,0 +1,67 @@
+/* Generated from packages/prism/design-tokens/tokens.json. */
+@font-face { font-family: 'Open Runde'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/open-runde-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Runde'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/open-runde-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Runde'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/open-runde-latin-600-normal.woff2') format('woff2'); }
+:is(.chkout-settings, .chkout-update) {
+  color-scheme: light;
+  --foreground: #0b0a11;
+  --heading-foreground: #26252d;
+  --foreground-subtle: #504f57;
+  --foreground-faint: #86858f;
+  --card: #ffffff;
+  --muted: #f3f3f6;
+  --muted-foreground: #696871;
+  --secondary: #333239;
+  --secondary-foreground: #fafafc;
+  --border: #e4e4ea;
+  --ring: #26252d;
+  --success: #008411;
+  --success-text: #008411;
+  --success-soft: #cbe8a6;
+  --primary-foreground: #fafafa;
+  --font-sans: 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-heading-3: 600 1.25rem/1.75rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-heading-4: 600 1rem/1.5rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-label: 500 0.875rem/1.25rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-label-sm: 500 0.8125rem/1.25rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-body: 400 0.875rem/1.25rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+  --type-body-xs: 400 0.75rem/1rem 'Open Runde', ui-sans-serif, system-ui, sans-serif;
+}
+html[data-chkout-appearance="dark"] :is(.chkout-settings, .chkout-update) {
+  color-scheme: dark;
+  --foreground: #fafafc;
+  --heading-foreground: #f3f3f6;
+  --foreground-subtle: #d1d0d8;
+  --foreground-faint: #86858f;
+  --card: #26252d;
+  --muted: #333239;
+  --muted-foreground: #aaa9b3;
+  --secondary: #e4e4ea;
+  --secondary-foreground: #26252d;
+  --border: #333239;
+  --ring: #d1d0d8;
+  --success: #008411;
+  --success-text: #57e376;
+  --success-soft: #305c2c;
+  --primary-foreground: #fafafa;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-chkout-appearance="light"]):not([data-chkout-appearance="dark"]) :is(.chkout-settings, .chkout-update) {
+    color-scheme: dark;
+    --foreground: #fafafc;
+    --heading-foreground: #f3f3f6;
+    --foreground-subtle: #d1d0d8;
+    --foreground-faint: #86858f;
+    --card: #26252d;
+    --muted: #333239;
+    --muted-foreground: #aaa9b3;
+    --secondary: #e4e4ea;
+    --secondary-foreground: #26252d;
+    --border: #333239;
+    --ring: #d1d0d8;
+    --success: #008411;
+    --success-text: #57e376;
+    --success-soft: #305c2c;
+    --primary-foreground: #fafafa;
+  }
+}

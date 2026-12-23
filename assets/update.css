@@ -1,0 +1,232 @@
+/* Native WordPress port of the prototype's success card and drawn tick. */
+.wrap.chkout-update-screen {
+  max-width: none;
+  margin-top: 32px;
+}
+
+.chkout-update,
+.chkout-update * {
+  box-sizing: border-box;
+}
+
+.chkout-update {
+  width: 100%;
+  margin: 24px 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+.chkout-update-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chkout-update-wordmark {
+  font: var(--type-heading-3);
+  letter-spacing: -0.04em;
+}
+
+.chkout-update-wordmark > span {
+  color: var(--success-text);
+}
+
+.chkout-update-version {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+}
+
+.chkout-update-body {
+  padding: 44px 32px 40px;
+  text-align: center;
+}
+
+.chkout-update-halo {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--success-soft);
+}
+
+.chkout-update-check {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--primary-foreground);
+}
+
+.chkout-update-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.chkout-update .chkout-update-eyebrow {
+  margin: 0 0 8px;
+  color: var(--success-text);
+  font: var(--type-label-sm);
+}
+
+.chkout-update :is(h1, h2) {
+  margin: 0;
+  padding: 0;
+  color: var(--heading-foreground);
+  font: var(--type-heading-3);
+}
+
+.chkout-update .chkout-update-description {
+  max-width: 420px;
+  margin: 12px auto 0;
+  color: var(--foreground-subtle);
+  font: var(--type-body);
+}
+
+.chkout-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.chkout-update .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: none;
+  color: var(--foreground);
+  font: var(--type-label);
+  text-decoration: none;
+}
+
+.chkout-update .button-primary {
+  border-color: var(--secondary);
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.chkout-update .button:hover {
+  border-color: var(--foreground-faint);
+}
+
+.chkout-update :is(a, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.chkout-update .dashicons {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.chkout-update-details {
+  border-top: 1px solid var(--border);
+  padding: 18px 28px;
+  background: var(--muted);
+}
+
+.chkout-update-details summary {
+  width: fit-content;
+  color: var(--foreground-subtle);
+  font: var(--type-label-sm);
+  cursor: pointer;
+}
+
+.chkout-update-details p {
+  color: var(--foreground-subtle);
+  font: var(--type-body-xs);
+}
+
+.chkout-update-details a {
+  color: var(--foreground);
+}
+
+@keyframes chkout-update-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes chkout-update-tick-pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  62% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes chkout-update-tick-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chkout-update.is-ready {
+    animation: chkout-update-enter 420ms ease-out both;
+  }
+
+  .chkout-update.is-ready .chkout-update-check {
+    animation: chkout-update-tick-pop 420ms cubic-bezier(0.22, 0.61, 0.36, 1)
+      both;
+  }
+
+  .chkout-update.is-ready .chkout-update-check path {
+    animation: chkout-update-tick-draw 320ms cubic-bezier(0.65, 0, 0.35, 1)
+      160ms both;
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap.chkout-update-screen {
+    margin-top: 16px;
+  }
+  .chkout-update {
+    border-radius: 16px;
+  }
+  .chkout-update-header {
+    padding: 20px;
+  }
+  .chkout-update-body {
+    padding: 32px 20px;
+  }
+  .chkout-update-details {
+    padding: 16px 20px;
+  }
+}
